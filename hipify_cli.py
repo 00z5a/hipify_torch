@@ -130,7 +130,8 @@ def main():
             output_directory = args.output_directory
         else:
             output_directory = args.project_directory
-        includes=args.includes
+        includes=args.includes if type(args.includes) is list \
+            else args.includes.split(";")
         ignores=args.ignores if type(args.ignores) is list \
             else args.ignores.strip("[]").split(";")
         header_include_dirs=args.header_include_dirs if type(args.header_include_dirs) is list \
